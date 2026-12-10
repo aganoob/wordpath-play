@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14181f" media="(prefers-color-scheme: dark)">
+  <title>Wordpath</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Wordpath">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <button class="icon-btn" id="btn-rules" aria-label="Правила" aria-controls="sheet" aria-expanded="false">?</button>
+      <h1 class="logo">word<span>path</span> <small id="puzzle-no"></small></h1>
+      <button class="icon-btn" id="btn-menu" aria-label="Меню">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+
+    <div class="stats">
+      <span>Попытки <b id="st-guesses">0</b></span>
+      <span>Открыто <b id="st-open">1</b></span>
+      <span>Подсказки <b id="st-hints">0</b></span>
+    </div>
+
+    <main class="board-wrap">
+      <div class="board" id="board" role="grid" aria-label="Поле"></div>
+    </main>
+
+    <button type="button" class="scale" id="scale" aria-label="Что значат числа и цвета" hidden></button>
+
+    <div class="info" id="info">Игра не запустилась: этот просмотр не выполняет скрипты. Откройте файл в браузере.</div>
+
+    <div class="tip" id="tip" role="status" hidden></div>
+
+    <form class="guess-form" id="form" autocomplete="off">
+      <input id="input" type="text" placeholder="введите слово" enterkeyhint="send"
+             autocapitalize="off" autocorrect="off" spellcheck="false" lang="ru" maxlength="30">
+      <button type="button" class="hint-btn" id="btn-hint" aria-label="Подсказка" title="Подсказка">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+    </form>
+
+    <section class="last" id="last"></section>
+    <section class="history" id="history"></section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="sheet-dim" id="sheet-dim" hidden></div>
+  <aside class="sheet" id="sheet" aria-label="Правила" hidden>
+    <div class="sheet-head" id="sheet-head">
+      <span class="grip" aria-hidden="true"></span>
+      <h2>Как играть</h2>
+      <button class="modal-x" id="sheet-x" aria-label="Закрыть правила">×</button>
+    </div>
+    <div class="sheet-scroll" id="sheet-body"></div>
+  </aside>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button class="modal-x" data-close aria-label="Закрыть">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
